@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Upload foto Why Not Bar</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:24px;background:#f5f2ec;color:#20242b;font:16px/1.5 system-ui,sans-serif}.wrap{max-width:620px;margin:32px auto;background:#fff;padding:28px;border-radius:18px;box-shadow:0 8px 32px #17253a12}h1{font-size:25px;margin:0 0 8px}p{color:#626873}.field{display:block;margin:20px 0 8px;font-weight:650}input,button{width:100%;padding:13px;border:1px solid #ccd0d6;border-radius:10px;font:inherit}button{margin-top:18px;background:#182b46;color:white;border:0;font-weight:700}button:disabled{opacity:.5}small{display:block;color:#727985;margin-top:8px}.status{white-space:pre-wrap;margin-top:18px;font-size:14px}.warning{background:#fff7e8;padding:12px;border-radius:10px;font-size:13px}
+</style></head>
+<body><main class="wrap">
+<h1>Upload foto asli — Why Not Bar</h1>
+<p>Halaman ini mengirim foto langsung ke folder <b>assets/images/</b> pada repository GitHub.</p>
+<div class="warning">Token GitHub hanya dipakai di browser selama halaman ini terbuka; tidak disimpan atau dikirim ke server lain. Setelah selesai, tutup halaman dan cabut token jika sudah tidak diperlukan.</div>
+<label class="field" for="token">GitHub Fine-grained Personal Access Token</label>
+<input id="token" type="password" autocomplete="off" placeholder="github_pat_…" />
+<small>Buat token untuk repository studiobagus/Why-Not-Bar dengan izin Contents: Read and write saja.</small>
+<label class="field" for="photos">Pilih 7 foto asli (WEBP/JPG/PNG)</label>
+<input id="photos" type="file" accept="image/webp,image/jpeg,image/png" multiple />
+<small>Pilih semua foto sekaligus. Nama file akan dipertahankan.</small>
+<button id="go">Unggah foto ke GitHub</button><div class="status" id="status" role="status"></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+$('go').addEventListener('click',async()=>{
+ const token=$('token').value.trim(), files=[...$('photos').files], status=$('status'), btn=$('go');
+ if(!token){status.textContent='Masukkan token GitHub terlebih dahulu.';return}
+ if(!files.length){status.textContent='Pilih file foto terlebih dahulu.';return}
+ if(files.some(f=>!/^image\/(webp|jpeg|png)$/.test(f.type))){status.textContent='Hanya WEBP, JPG, dan PNG yang diterima.';return}
+ btn.disabled=true;let done=0;status.textContent='Memulai unggah…';
+ try{
+  for(const file of files){
+   const b64=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(',')[1]);r.onerror=reject;r.readAsDataURL(file)});
+   const path='assets/images/'+file.name.replace(/[^a-zA-Z0-9._-]/g,'-');
+   const res=await fetch('https://api.github.com/repos/studiobagus/Why-Not-Bar/contents/'+path.split('/').map(encodeURIComponent).join('/'),{
+    method:'PUT',headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'},
+    body:JSON.stringify({message:'Add original Why Not Bar photo: '+file.name,content:b64,branch:'main'})
+   });
+   const data=await res.json();if(!res.ok)throw new Error(file.name+': '+(data.message||res.status));
+   done++;status.textContent='Berhasil '+done+'/'+files.length+': '+file.name;
+  }
+  status.textContent+='\n\nSemua foto berhasil diunggah. Beri tahu ChatGPT untuk memasang foto dan memeriksa deployment.';
+ }catch(e){status.textContent+='\nGagal: '+e.message+'\nFile yang sudah berhasil tetap tersimpan di GitHub.'}
+ finally{btn.disabled=false;$('token').value=''}
+});
+</script></body></html>
