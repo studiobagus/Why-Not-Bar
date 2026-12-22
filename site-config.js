@@ -1,0 +1,1 @@
+window.WHY_NOT_BAR_CONFIG={whatsappNumber:"",whatsappMessage:"Hi Why Not Bar! I'd like to ask about a dedicated space for a group get-together.",instagramUrl:"",canonicalUrl:"https://studiobagus.github.io/Why-Not-Bar/"};
