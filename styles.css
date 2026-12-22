@@ -112,11 +112,11 @@ footer strong{font:27px var(--script)}
  nav a{padding:12px 4px;font-size:13px;border-bottom:1px solid #e9e1d7}
  nav a.active{border-bottom:1px solid #e9e1d7;color:#9a6d42}
  .nav-cta{margin:9px 0 3px;padding:13px;border:0;text-align:center}
- .hero{height:min(690px,88svh);min-height:600px;align-items:flex-end}
+ .hero{height:min(620px,76svh);min-height:500px;align-items:flex-end}
  .hero-slide{background-position:58% center}
  .hero-slide{background-position:58% center}
- .hero-copy{width:100%;max-width:none;padding:0 20px 44px;color:#fff}
- .hero h1{font-size:clamp(55px,14vw,82px);line-height:1.02}
+ .hero-copy{width:100%;max-width:none;padding:0 20px 38px;color:#fff}
+ .hero h1{font-size:clamp(52px,13vw,78px);line-height:1.02}
  .hero-location{gap:9px;margin:7px 0 12px;font-size:13px;letter-spacing:.13em}
  .hero-location span{width:clamp(22px,8vw,40px);background:#fff}
  .tagline{margin:12px 0 20px;font-size:clamp(25px,7vw,34px)}
