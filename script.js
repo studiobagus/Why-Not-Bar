@@ -49,7 +49,7 @@ if(heroSlides.length){
         slide.dataset.loaded="true";
         resolve();
       };
-      img.onerror=()=>{slide.dataset.loaded="error";resolve();};
+      img.onerror=()=>{slide.style.backgroundImage=mobile?"linear-gradient(0deg,#062945e8,#06294555),linear-gradient(135deg,#7b9ca3,#e8c7a4)":"linear-gradient(90deg,#fff1dfb8,#fff1df35),linear-gradient(135deg,#7b9ca3,#e8c7a4)";slide.dataset.loaded="true";resolve();};
       img.src=source;
     });
   };
@@ -71,7 +71,7 @@ if(heroSlides.length){
   start();
 }
 
-const phone=String(config.whatsappNumber||"").replace(/\\D/g,"");
+const phone=String(config.whatsappNumber||"").replace(/\D/g,"");
 const whatsappUrl=phone
   ?"https://wa.me/"+phone+"?text="+encodeURIComponent(config.whatsappMessage||"Hi Why Not Bar!")
   :"";
