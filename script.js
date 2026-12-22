@@ -32,7 +32,7 @@ if(heroSlides.length){
   const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const mobile=window.matchMedia("(max-width: 700px)").matches;
   const width=mobile?900:1600;
-  const duration=6500;
+  const duration=5500;
   let activeIndex=0;
   let timer=null;
   const loadSlide=index=>{
