@@ -27,13 +27,9 @@ nav a.active{border-bottom:2px solid currentColor}
 .hero{height:clamp(590px,60vw,780px);min-height:590px;position:relative;isolation:isolate;display:flex;align-items:center;overflow:hidden;background:#d7c8b3}
 .hero-slides,.hero-slide{position:absolute;inset:0}
 .hero-slides{z-index:-2;overflow:hidden;background:#b8c4c6}
-.hero-slide{opacity:0;background-position:center;background-size:cover;transform:scale(1.035);transition:opacity 2.2s ease,transform 9s ease}
+.hero-slide{opacity:0;background-position:center;background-size:cover;transform:scale(1.035);transition:opacity 1.7s ease,transform 7s ease}
 .hero-slide.is-active{opacity:1;transform:scale(1)}
-.hero-slide:nth-child(1){background-image:linear-gradient(90deg,#fff1dfb8 0%,#fff1df70 42%,transparent 72%),url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2200&q=90")}
-.hero-slide:nth-child(2){background-image:linear-gradient(90deg,#fff1dfb5 0%,#fff1df66 42%,transparent 72%),url("https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=2200&q=88")}
-.hero-slide:nth-child(3){background-image:linear-gradient(90deg,#fff1dfb8 0%,#fff1df66 42%,transparent 72%),url("https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=2200&q=88")}
-.hero-slide:nth-child(4){background-image:linear-gradient(90deg,#fff1dfb5 0%,#fff1df66 42%,transparent 72%),url("https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=2200&q=88")}
-.hero-slide:nth-child(5){background-image:linear-gradient(90deg,#fff1dfb5 0%,#fff1df66 42%,transparent 72%),url("https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&fit=crop&w=2200&q=88")}
+.hero-slide{background-color:#9aafb5;background-repeat:no-repeat;background-position:center;background-size:cover}
 .hero-copy{position:relative;z-index:2;width:min(65%,850px);padding:105px 0 30px 6%;color:var(--navy)}
 .hero h1{margin:0 0 7px;font:clamp(76px,9vw,136px)/1.04 var(--script);letter-spacing:-.035em;text-shadow:0 1px 2px #fff8}
 .hero-location{display:flex;align-items:center;gap:15px;margin:7px 0 14px 12px;font-size:clamp(16px,2vw,24px);font-weight:800;letter-spacing:.18em}
@@ -99,12 +95,12 @@ nav a.active{border-bottom:2px solid currentColor}
 .find h2{display:flex;align-items:center;gap:10px;margin:0 0 8px;font:clamp(34px,4.2vw,55px)/1.1 var(--script)}.location-mark{flex:0 0 30px;width:30px;height:30px;stroke-width:2.4}
 .find-copy>p{margin:5px 0 15px 40px;font-size:18px;font-weight:700}
 .socials{display:flex;gap:13px;margin-left:40px}
-.socials a{display:grid;place-items:center;width:45px;height:45px;border:1px solid #ffffff80;border-radius:50%;background:var(--navy);color:white;text-decoration:none;box-shadow:0 5px 14px #041f3640}.socials svg,.location-mark{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.socials .icon-dot{fill:currentColor;stroke:none}.socials .facebook-mark{fill:currentColor;stroke:none}
+.socials a{display:grid;place-items:center;width:45px;height:45px;border:1px solid #ffffff80;border-radius:50%;background:var(--navy);color:white;text-decoration:none;box-shadow:0 5px 14px #041f3640}.socials svg,.location-mark{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.socials .icon-dot{fill:currentColor;stroke:none}.socials .facebook-mark{fill:currentColor;stroke:none}.socials .whatsapp-mark{fill:none;stroke:currentColor;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round}
 .signoff{align-self:flex-end;margin:0 0 8px;color:var(--navy);font:clamp(24px,3vw,40px) var(--script);text-shadow:0 1px 3px #fff}
 .find:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:16px;background:var(--cream);clip-path:polygon(0 80%,8% 30%,18% 60%,30% 15%,43% 75%,58% 25%,72% 70%,85% 20%,100% 65%,100% 100%,0 100%)}
 footer{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:22px 7%;background:var(--navy-deep);color:white;font-size:12px}
 footer strong{font:27px var(--script)}
-.studio-credit{color:#d9e2e8;text-decoration:none;font-size:9px;letter-spacing:.14em;white-space:nowrap}
+.studio-credit{color:#c5d0d8;text-decoration:none;font-size:7px;letter-spacing:.11em;white-space:nowrap;opacity:.78}.studio-credit b{font-weight:600}
 .studio-credit b{color:#fff}
 @media(max-width:900px) and (min-width:701px){
  header{padding-inline:3%}.brand-name{font-size:28px}.palm-logo{font-size:40px}nav{gap:9px}nav a{font-size:10px}.nav-cta{padding:10px}
@@ -123,11 +119,7 @@ footer strong{font:27px var(--script)}
  .nav-cta{margin:9px 0 3px;padding:13px;border:0;text-align:center}
  .hero{height:min(690px,88svh);min-height:600px;align-items:flex-end}
  .hero-slide{background-position:58% center}
- .hero-slide:nth-child(n){background-image:linear-gradient(0deg,#062945e8 0%,#06294575 48%,#fff4e622 100%),url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=88")}
- .hero-slide:nth-child(2){background-image:linear-gradient(0deg,#062945e8 0%,#06294575 48%,#fff4e622 100%),url("https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=88")}
- .hero-slide:nth-child(3){background-image:linear-gradient(0deg,#062945e8 0%,#06294575 48%,#fff4e622 100%),url("https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1200&q=88")}
- .hero-slide:nth-child(4){background-image:linear-gradient(0deg,#062945e8 0%,#06294575 48%,#fff4e622 100%),url("https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1200&q=88")}
- .hero-slide:nth-child(5){background-image:linear-gradient(0deg,#062945e8 0%,#06294575 48%,#fff4e622 100%),url("https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&fit=crop&w=1200&q=88")}
+ .hero-slide{background-position:58% center}
  .hero-copy{width:100%;max-width:none;padding:0 20px 44px;color:#fff}
  .hero h1{font-size:clamp(55px,14vw,82px);line-height:1.02}
  .hero-location{gap:9px;margin:7px 0 12px;font-size:13px;letter-spacing:.13em}
