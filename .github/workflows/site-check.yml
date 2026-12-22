@@ -1,0 +1,40 @@
+name: Site structure and gallery checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Validate required site files
+        shell: bash
+        run: |
+          set -euo pipefail
+          for file in index.html styles.css script.js site-config.js; do
+            test -s "$file" || { echo "::error::Missing required file: $file"; exit 1; }
+          done
+          test -s .github/workflows/deploy.yml
+          echo "Core site structure is present."
+      - name: Validate gallery references
+        shell: bash
+        run: |
+          set -euo pipefail
+          expected=(IMG-20261222-WA0000.webp IMG-20261222-WA0001.webp IMG-20261222-WA0002.webp IMG-20261222-WA0003.webp IMG-20261222-WA0004.webp IMG-20261222-WA0005.webp IMG-20261222-WA0006.webp)
+          missing=0
+          for file in "${expected[@]}"; do
+            if grep -Fq "assets/images/$file" index.html && test -s "assets/images/$file"; then
+              echo "OK: $file"
+            else
+              echo "::warning::Gallery photo is not yet present: assets/images/$file"
+              missing=$((missing + 1))
+            fi
+          done
+          echo "Gallery files present: $((7 - missing))/7"
+          echo "Missing originals are warnings until the photo batch is uploaded."
