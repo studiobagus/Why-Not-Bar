@@ -45,6 +45,20 @@ if(slides.length){
  loadSlide(0).then(()=>{slides[0].classList.add("is-active");loadSlide(1%slides.length);startRotation()});
  document.addEventListener("visibilitychange",()=>{if(document.hidden)stopRotation();else startRotation()});
 }
+const gallery=document.querySelector(".gallery-grid");
+const galleryItems=Array.isArray(config.galleryImages)?config.galleryImages:[];
+if(gallery){
+ gallery.replaceChildren();
+ galleryItems.filter(item=>item&&item.src).forEach((item,index)=>{
+  const figure=document.createElement("figure");
+  figure.className="gallery-card"+(item.featured||index===0?" gallery-feature":"");
+  const image=document.createElement("img");
+  image.loading="lazy";image.decoding="async";image.src=item.src;image.alt=item.alt||"Why Not Bar gallery photo";
+  image.addEventListener("error",()=>{figure.classList.add("image-unavailable");image.removeAttribute("src")},{once:true});
+  const caption=document.createElement("figcaption");caption.textContent=item.caption||"Why Not Bar";
+  figure.append(image,caption);gallery.append(figure);
+ });
+}
 document.querySelectorAll(".gallery-card img,.menu-card img,.polaroid img").forEach(image=>{
  image.addEventListener("error",()=>image.closest("figure,article,.polaroid")?.classList.add("image-unavailable"),{once:true});
 });
