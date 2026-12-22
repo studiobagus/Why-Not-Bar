@@ -29,7 +29,7 @@ jobs:
           expected=(IMG-20261222-WA0000.webp IMG-20261222-WA0001.webp IMG-20261222-WA0002.webp IMG-20261222-WA0003.webp IMG-20261222-WA0004.webp IMG-20261222-WA0005.webp IMG-20261222-WA0006.webp)
           missing=0
           for file in "${expected[@]}"; do
-            if grep -Fq "assets/images/$file" index.html && test -s "assets/images/$file"; then
+            if grep -Fq "assets/images/$file" site-config.js && test -s "assets/images/$file"; then
               echo "OK: $file"
             else
               echo "::warning::Gallery photo is not yet present: assets/images/$file"
