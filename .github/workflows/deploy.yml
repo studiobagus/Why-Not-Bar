@@ -21,6 +21,12 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure Pages
         uses: actions/configure-pages@v5
+      - name: Install gallery photos from ZIP
+        run: |
+          if [ -f gallery-photos.zip ]; then
+            mkdir -p assets/images
+            unzip -o gallery-photos.zip '*.webp' -d assets/images
+          fi
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
