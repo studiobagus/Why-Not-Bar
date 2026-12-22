@@ -2,43 +2,62 @@
 <html lang="id">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>Upload foto Why Not Bar</title>
+<meta name="robots" content="noindex,nofollow"><title>Kelola Foto — Why Not Bar</title>
 <style>
-*{box-sizing:border-box}body{margin:0;padding:24px;background:#f5f2ec;color:#20242b;font:16px/1.5 system-ui,sans-serif}.wrap{max-width:620px;margin:32px auto;background:#fff;padding:28px;border-radius:18px;box-shadow:0 8px 32px #17253a12}h1{font-size:25px;margin:0 0 8px}p{color:#626873}.field{display:block;margin:20px 0 8px;font-weight:650}input,button{width:100%;padding:13px;border:1px solid #ccd0d6;border-radius:10px;font:inherit}button{margin-top:18px;background:#182b46;color:white;border:0;font-weight:700}button:disabled{opacity:.5}small{display:block;color:#727985;margin-top:8px}.status{white-space:pre-wrap;margin-top:18px;font-size:14px}.warning{background:#fff7e8;padding:12px;border-radius:10px;font-size:13px}
+:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;padding:20px;background:#f4f5f7;color:#20242b;font:16px/1.55 system-ui,sans-serif}.wrap{max-width:720px;margin:20px auto;background:#fff;padding:26px;border:1px solid #e4e7eb;border-radius:18px;box-shadow:0 12px 36px #182b4610}h1{font-size:25px;line-height:1.2;margin:0 0 8px}p{color:#606875}.field{display:block;margin:20px 0 8px;font-weight:650}input,button{width:100%;padding:13px;border:1px solid #cbd0d8;border-radius:10px;font:inherit}input[type=file]{background:#fafbfc}button{margin-top:18px;background:#182b46;color:white;border:0;font-weight:700;cursor:pointer}button:disabled{opacity:.5;cursor:wait}.note{background:#f0f4f8;border-left:3px solid #9aadc4;padding:12px 14px;border-radius:8px;font-size:13px;color:#394454}.status{white-space:pre-wrap;margin-top:18px;font-size:14px;overflow-wrap:anywhere}.preview{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:10px;margin-top:12px}.preview img{width:100%;height:105px;object-fit:cover;border-radius:9px;background:#eee}.preview span{display:block;font-size:11px;overflow-wrap:anywhere;color:#606875}.back{display:inline-block;margin-top:18px;color:#182b46}
 </style></head>
 <body><main class="wrap">
-<h1>Upload foto asli — Why Not Bar</h1>
-<p>Halaman ini mengirim foto langsung ke folder <b>assets/images/</b> pada repository GitHub.</p>
-<div class="warning">Token GitHub hanya dipakai di browser selama halaman ini terbuka; tidak disimpan atau dikirim ke server lain. Setelah selesai, tutup halaman dan cabut token jika sudah tidak diperlukan.</div>
-<label class="field" for="token">GitHub Fine-grained Personal Access Token</label>
-<input id="token" type="password" autocomplete="off" placeholder="github_pat_…" />
-<small>Buat token untuk repository studiobagus/Why-Not-Bar dengan izin Contents: Read and write saja.</small>
-<label class="field" for="photos">Pilih 7 foto asli (WEBP/JPG/PNG)</label>
-<input id="photos" type="file" accept="image/webp,image/jpeg,image/png" multiple />
-<small>Pilih semua foto sekaligus. Nama file akan dipertahankan.</small>
-<button id="go">Unggah foto ke GitHub</button><div class="status" id="status" role="status"></div>
+<h1>Kelola foto Why Not Bar</h1>
+<p>Unggah foto asli langsung ke galeri website. File foto dan daftar galeri akan diperbarui otomatis di repository.</p>
+<div class="note">Token hanya digunakan di browser ini untuk mengakses GitHub; tidak dikirim ke layanan lain dan tidak disimpan. Buat Fine-grained token khusus repository <b>studiobagus/Why-Not-Bar</b> dengan izin <b>Contents: Read and write</b>. Jangan kirim token kepada siapa pun.</div>
+<label class="field" for="token">GitHub token</label><input id="token" type="password" autocomplete="off" placeholder="github_pat_…" />
+<label class="field" for="photos">Pilih foto (JPG, PNG, atau WEBP)</label><input id="photos" type="file" accept="image/webp,image/jpeg,image/png" multiple />
+<div id="preview" class="preview"></div>
+<button id="go">Unggah dan pasang di galeri</button><div id="status" class="status" role="status" aria-live="polite"></div>
+<a class="back" href="./">← Lihat website</a>
 </main>
 <script>
 const $=id=>document.getElementById(id);
+const owner='studiobagus',repo='Why-Not-Bar',branch='main';
+const api='https://api.github.com/repos/'+owner+'/'+repo+'/contents/';
+const headers=t=>({Authorization:'Bearer '+t,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'});
+const b64utf8=s=>btoa(unescape(encodeURIComponent(s)));
+$('photos').addEventListener('change',()=>{
+ const box=$('preview');box.replaceChildren();
+ [...$('photos').files].forEach(f=>{const cell=document.createElement('div'),img=document.createElement('img'),label=document.createElement('span');img.src=URL.createObjectURL(f);img.alt=f.name;label.textContent=f.name;cell.append(img,label);box.append(cell)});
+});
 $('go').addEventListener('click',async()=>{
- const token=$('token').value.trim(), files=[...$('photos').files], status=$('status'), btn=$('go');
- if(!token){status.textContent='Masukkan token GitHub terlebih dahulu.';return}
- if(!files.length){status.textContent='Pilih file foto terlebih dahulu.';return}
- if(files.some(f=>!/^image\/(webp|jpeg|png)$/.test(f.type))){status.textContent='Hanya WEBP, JPG, dan PNG yang diterima.';return}
- btn.disabled=true;let done=0;status.textContent='Memulai unggah…';
+ const token=$('token').value.trim(),files=[...$('photos').files],status=$('status'),btn=$('go');
+ if(!token||!files.length){status.textContent='Isi token dan pilih setidaknya satu foto.';return}
+ if(files.length>20){status.textContent='Pilih maksimal 20 foto sekali unggah.';return}
+ if(files.some(f=>!/^image\/(webp|jpeg|png)$/.test(f.type)||f.size>10*1024*1024)){status.textContent='Gunakan JPG, PNG, atau WEBP; maksimal 10 MB per foto.';return}
+ btn.disabled=true;let uploaded=[];
  try{
-  for(const file of files){
-   const b64=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(',')[1]);r.onerror=reject;r.readAsDataURL(file)});
-   const path='assets/images/'+file.name.replace(/[^a-zA-Z0-9._-]/g,'-');
-   const res=await fetch('https://api.github.com/repos/studiobagus/Why-Not-Bar/contents/'+path.split('/').map(encodeURIComponent).join('/'),{
-    method:'PUT',headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'},
-    body:JSON.stringify({message:'Add original Why Not Bar photo: '+file.name,content:b64,branch:'main'})
-   });
-   const data=await res.json();if(!res.ok)throw new Error(file.name+': '+(data.message||res.status));
-   done++;status.textContent='Berhasil '+done+'/'+files.length+': '+file.name;
+  status.textContent='Memeriksa akses repository…';
+  const check=await fetch('https://api.github.com/repos/'+owner+'/'+repo,{headers:headers(token)});
+  if(!check.ok)throw new Error('Akses repository gagal ('+check.status+'). Periksa token dan izin Contents.');
+  for(let i=0;i<files.length;i++){
+   const f=files[i],ext=f.name.split('.').pop().toLowerCase().replace(/[^a-z0-9]/g,'');
+   const name='gallery-'+String(Date.now()).slice(-7)+'-'+String(i+1).padStart(2,'0')+'.'+ext;
+   const path='assets/images/'+name;
+   status.textContent='Mengunggah foto '+(i+1)+'/'+files.length+': '+f.name;
+   const b64=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(',')[1]);r.onerror=()=>reject(new Error('Gagal membaca '+f.name));r.readAsDataURL(f)});
+   const res=await fetch(api+path.split('/').map(encodeURIComponent).join('/'),{method:'PUT',headers:headers(token),body:JSON.stringify({message:'Add gallery photo '+name,content:b64,branch})});
+   const data=await res.json();if(!res.ok)throw new Error('Gagal mengunggah '+f.name+': '+(data.message||res.status));
+   uploaded.push({src:path,alt:'Foto asli Why Not Bar',caption:'Why Not Bar'});
   }
-  status.textContent+='\n\nSemua foto berhasil diunggah. Beri tahu ChatGPT untuk memasang foto dan memeriksa deployment.';
- }catch(e){status.textContent+='\nGagal: '+e.message+'\nFile yang sudah berhasil tetap tersimpan di GitHub.'}
+  status.textContent='Foto tersimpan. Memasang foto ke daftar galeri…';
+  const get=await fetch(api+'site-config.js?ref='+branch,{headers:headers(token)});
+  const cfg=await get.json();if(!get.ok)throw new Error('Foto sudah terunggah, tetapi daftar galeri gagal dibaca: '+(cfg.message||get.status));
+  const source=decodeURIComponent(escape(atob(cfg.content.replace(/\s/g,''))));
+  const replacement='galleryImages:'+JSON.stringify(uploaded);
+  if(!/galleryImages:\[[\s\S]*?\](?=})/.test(source))throw new Error('Foto sudah terunggah, tetapi format daftar galeri tidak dikenali. Hubungi ChatGPT untuk memperbaikinya.');
+  const updated=source.replace(/galleryImages:\[[\s\S]*?\](?=})/,replacement);
+  const put=await fetch(api+'site-config.js',{method:'PUT',headers:headers(token),body:JSON.stringify({message:'Publish uploaded original gallery photos',content:b64utf8(updated),sha:cfg.sha,branch})});
+  const saved=await put.json();if(!put.ok)throw new Error('Foto sudah tersimpan, tetapi pemasangan galeri gagal: '+(saved.message||put.status));
+  status.textContent='BERHASIL: '+uploaded.length+' foto sudah tersimpan dan didaftarkan di galeri. GitHub Pages sedang memperbarui website. Buka halaman utama beberapa saat lagi.';
+  $('photos').value='';$('preview').replaceChildren();
+ }catch(e){status.textContent='Belum tuntas: '+e.message+(uploaded.length?'\n'+uploaded.length+' foto sudah tersimpan di repository.':'')}
  finally{btn.disabled=false;$('token').value=''}
 });
 </script></body></html>
